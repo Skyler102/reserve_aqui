@@ -1,0 +1,777 @@
+:root {
+    --cor-fundo: #1E3534;
+    --cor-formulario: #2A4B49; /* Cor do formulário principal de login */
+    --cor-formulario-gerador: #23403F; /* Nova cor para o formulário do gerador de matrículas */
+    --cor-texto-primario: #ffffff;
+    --cor-texto-secundario: #c0d1ce;
+    --cor-destaque: #66F6D2;
+    --cor-botao-texto: #1E3534;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Suave gradiente para dar profundidade como no exemplo */
+    background: linear-gradient(180deg, #214B49 0%, #173735 60%);
+    color: var(--cor-texto-primario);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.conteudo-principal {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 2rem 1rem;
+    z-index: 5;
+}
+
+.container-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4.5rem;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+}
+
+.logo-movel {
+    display: none;
+    width: 325px;
+    margin: 0 auto 1.5rem auto;
+}
+
+
+.secao-info {
+    flex-basis: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    justify-content: center;
+    /* Linha vertical decorativa à esquerda */
+    padding-left: 2.5rem;
+    border-left: 4px solid var(--cor-destaque);
+    margin-left: -1.5rem; /* aproxima a linha da borda como no mockup */
+}
+
+.logo-imagem {
+    width: 260px;
+    height: auto;
+}
+
+#logo-gerador {
+    width: 350px;
+    height: auto;
+    display: block;
+}
+
+.slogan {
+    font-size: 1.1rem;
+    color: var(--cor-texto-secundario);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-top: 0.6rem;
+}
+
+.ilustracao {
+    width: 375px;
+    height: auto;
+}
+
+/* Centraliza a ilustração no espaço disponível dentro da coluna esquerda */
+.container-ilustracao {
+    /* Empurra o bloco para o centro verticalmente dentro do flex column */
+    margin-top: auto;
+    margin-bottom: auto;
+    /* Garante que a imagem fique centralizada horizontalmente */
+    
+}
+
+/* Ajustes responsivos para a ilustração */
+@media (min-width: 992px) {
+    .ilustracao {
+        width: 360px;
+        max-width: 90%;
+    }
+}
+
+.container-formulario {
+    flex-basis: 40%;
+    max-width: 520px;
+    width: 100%;
+}
+
+.formulario-login {
+    background-color: rgba(22, 50, 50, 0.95); /* Levemente mais escuro com transparência */
+    padding: 3rem 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 16px 56px rgba(0,0,0,0.45);
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.formulario-login h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.formulario-login .subtitulo-form {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 1.6rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.rotulo-campo {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.grupo-input {
+    position: relative;
+}
+
+.campo-input {
+    width: 100%;
+    background-color: #ffffff;
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+.campo-input:focus {
+   outline: 2px solid var(--cor-destaque);
+   outline-offset: 2px;
+}
+
+.botao-acessar {
+    background-color: var(--cor-destaque);
+    color: var(--cor-botao-texto);
+    border: none;
+    font-weight: 700;
+    width: 100%;
+    padding: 0.95rem;
+    border-radius: 999px; /* botão pill como no mockup */
+    cursor: pointer;
+    transition: background-color 0.18s, transform 0.12s;
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+}
+.botao-acessar:hover {
+    background-color: #46f0bf;
+    transform: translateY(-1px);
+}
+
+.link-alternativo {
+    display: block;
+    text-align: center;
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.06);
+    color: var(--cor-texto-secundario);
+    padding: 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.18s, color 0.18s;
+    margin-top: 1.25rem;
+}
+.link-alternativo:hover {
+    background-color: rgba(102,246,210,0.08);
+    color: var(--cor-destaque);
+}
+
+/* Pequena linha decorativa abaixo do formulário, como no exemplo */
+.form-footer-separator {
+    height: 1px;
+    background: rgba(255,255,255,0.04);
+    margin: 1.6rem 0 1rem 0;
+}
+
+.rodape-pagina {
+    background-color: transparent;
+    color: var(--cor-texto-secundario);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    z-index: 5;
+}
+.rodape-pagina span {
+    margin: 0 1rem;
+}
+.rodape-pagina .fas, .rodape-pagina .far {
+    margin-right: 0.5rem;
+}
+
+/* --- Media Queries --- */
+@media (max-width: 991.98px) {
+    .secao-info {
+        display: none;
+    }
+    .logo-movel {
+        display: block;
+    }
+    .container-formulario {
+        flex-basis: 100%;
+        max-width: 420px;
+    }
+     .formulario-login h2, .formulario-login .subtitulo-form {
+        text-align: center;
+    }
+}
+
+/* Tablet e Mobile - Logo em cima */
+@media (max-width: 992px) {
+    .conteudo-principal {
+        padding: 1rem 0.5rem;
+    }
+    
+    .container-login {
+        gap: 1rem;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+    
+    .logo-movel {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        display: block !important;
+        margin-bottom: 1.5rem;
+    }
+    
+    #logo-gerador {
+        width: 100% !important;
+        max-width: 300px !important;
+        height: auto !important;
+        margin: 0 auto 1.5rem auto !important;
+        display: block !important;
+        order: -1;
+    }
+    
+    .container-formulario {
+        max-width: 100% !important;
+        padding: 0 1rem;
+        flex-basis: 100% !important;
+        width: 100% !important;
+    }
+    
+    .formulario-login {
+        padding: 2rem 1.5rem;
+    }
+    
+    .formulario-login h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Ultra-mobile */
+@media (max-width: 600px) {
+    .conteudo-principal {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .container-login {
+        gap: 0.5rem !important;
+    }
+    
+    .logo-movel,
+    #logo-gerador {
+        width: 90vw !important;
+        max-width: 280px !important;
+        margin: 0 auto 1.5rem auto !important;
+        display: block !important;
+        height: auto !important;
+    }
+    
+    .container-formulario {
+        padding: 0 0.5rem !important;
+        width: 90vw !important;
+        max-width: 300px !important;
+    }
+    
+    .formulario-login {
+        padding: 1.5rem 1rem;
+        border-radius: 12px;
+    }
+    
+    .formulario-login h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .formulario-login .subtitulo-form {
+        font-size: 0.85rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .campo-input {
+        padding: 0.75rem 0.85rem;
+        font-size: 0.95rem;
+    }
+    
+    .botao-acessar {
+        padding: 0.85rem;
+        font-size: 0.95rem;
+    }
+}
+
+
+/* ======================================================= */
+/* == ESTILOS GERAIS PARA O GERADOR DE MATRÍCULAS == */
+/* ======================================================= */
+
+.gerenciador-container {
+    width: 100%;
+    max-width: 950px;
+    background-color: var(--cor-formulario-gerador);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.gerenciador-container h2,
+.gerenciador-container h3 {
+    text-align: center;
+    font-weight: 600;
+    color: var(--cor-texto-primario);
+}
+
+.gerenciador-container .subtitulo-form {
+    text-align: center;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.gerenciador-container h3 {
+    text-align: left;
+    font-size: 1.4rem;
+}
+
+.separador-gerador {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 2.5rem 0;
+}
+
+select.campo-input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23c0d1ce' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-color: #fff;
+    color: #333;
+}
+
+.status-disponivel, .status-usado {
+    padding: 0.25rem 0.6rem;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.status-disponivel {
+    background-color: rgba(102, 246, 210, 0.15);
+    color: #66F6D2;
+}
+
+.status-usado {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--cor-texto-secundario);
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 0.5rem;
+}
+
+.paginacao a, .paginacao span {
+    color: var(--cor-texto-secundario);
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.paginacao a {
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.paginacao a:hover { 
+    background-color: rgba(255,255,255,0.1); 
+    color: var(--cor-texto-primario);
+}
+
+.paginacao a.disabled { 
+    pointer-events: none; 
+    color: rgba(255,255,255,0.3);
+}
+
+.btn-text-danger {
+    padding: 0.5rem 0.7rem;
+}
+.btn-text-danger:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* ======================================================= */
+/* == NOVO LAYOUT DO FORMULÁRIO GERADOR (COM IDs) == */
+/* ======================================================= */
+
+#form-gerador-linha {
+    display: flex;
+    align-items: flex-end; /* Alinha os itens pela base (label e botão ficam alinhados) */
+    gap: 1rem; /* Espaço entre o seletor e o botão */
+}
+
+#form-grupo-select {
+    flex-grow: 1; /* Faz o campo do seletor ocupar todo o espaço disponível */
+}
+
+#btn-gerar-matricula {
+    width: auto; /* Largura automática baseada no conteúdo */
+    margin-top: 0; /* Remove margem superior que não é mais necessária */
+    flex-shrink: 0; /* Impede que o botão encolha se a tela for pequena */
+}
+
+/* ======================================================= */
+/* == NOVO: ESTILOS DO FORMULÁRIO DE FILTRO E ORDENAÇÃO == */
+/* ======================================================= */
+
+#form-filtros-container{
+    background-color: rgba(0, 0, 0, 0.1); /* Mesmo fundo da tabela */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Mesma borda da tabela */
+    padding: 1.5rem;
+    border-radius: 8px; /* Mesma borda da tabela */
+    /* O espaçamento inferior (mb-4) é aplicado via classe Bootstrap no HTML */
+}
+
+/* Ajusta o botão 'Aplicar' dentro do filtro para ficar 
+  alinhado em altura com os campos <select> ao lado dele. 
+*/
+.form-filtros-container .botao-acessar {
+    margin-top: 0; /* Remove a margem superior padrão do botão */
+    padding: 0.9rem 1rem; /* Mesmo padding vertical do .campo-input */
+    font-size: 1rem; /* Mesmo font-size do .campo-input */
+    height: auto; /* Garante que a altura seja calculada pelo padding */
+    line-height: 1.5; /* Garante consistência de altura de linha */
+    /* As classes .w-100 e .align-items-end (no wrapper) do Bootstrap 
+      no HTML cuidam do alinhamento e da largura em telas grandes/pequenas.
+    */
+}
+
+
+/* ======================================================= */
+/* == NOVOS ESTILOS PARA A TABELA DE MATRÍCULAS == */
+/* ======================================================= */
+
+.tabela-matriculas {
+    width: 100%;
+    /* Adiciona rolagem horizontal em telas pequenas */
+    overflow-x: auto;
+    /* Adiciona um 'clip' para os cantos arredondados */
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabela-matriculas table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    /* Garante que a tabela ocupe o espaço mínimo necessário, 
+       mas ainda possa expandir até 100% */
+    min-width: 800px; 
+}
+
+.tabela-matriculas th {
+    background-color: rgba(102, 246, 210, 0.08); /* Fundo sutil com a cor destaque */
+    color: var(--cor-texto-primario);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 2px solid var(--cor-destaque);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap; /* Impede que o cabeçalho quebre a linha */
+}
+
+.tabela-matriculas td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    vertical-align: middle;
+    white-space: nowrap; /* Impede que o conteúdo da célula quebre */
+}
+
+/* Remove a borda da última linha para um look mais limpo */
+.tabela-matriculas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-matriculas tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Ajustes nos links/botões de ação dentro da tabela */
+.tabela-matriculas .btn-text-danger {
+    color: #FF6B6B; /* Um vermelho mais vivo */
+    background: none;
+    border: none;
+    padding: 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.tabela-matriculas .btn-text-danger:hover {
+    color: #FF4040;
+}
+.tabela-matriculas .btn-text-danger i {
+     font-size: 1.1rem; /* Aumenta um pouco o ícone */
+}
+
+/* Centralizar o ID e as Ações */
+.tabela-matriculas th:first-child,
+.tabela-matriculas td:first-child,
+.tabela-matriculas th:last-child,
+.tabela-matriculas td:last-child {
+    text-align: center;
+}
+
+/* Alinhar o formulário de delete */
+ .tabela-matriculas td:last-child form {
+    margin: 0; /* Remove qualquer margem de formulário padrão */
+}
+
+/* ===== RESPONSIVIDADE PARA TABLETS E MOBILE ===== */
+
+/* Tablets (768px a 1024px) */
+@media (max-width: 1024px) {
+    .container-login {
+        gap: 3rem;
+    }
+    
+    .secao-info {
+        flex-basis: 45%;
+    }
+    
+    .container-formulario {
+        flex-basis: 45%;
+    }
+    
+    .logo-imagem {
+        width: 280px;
+    }
+    
+    .ilustracao {
+        width: 350px;
+    }
+    
+    .formulario-login {
+        padding: 2rem;
+    }
+    
+    .slogan {
+        font-size: 1.1rem;
+        max-width: 400px;
+    }
+}
+
+/* Mobile (até 768px) */
+@media (max-width: 768px) {
+    .conteudo-principal {
+        padding: 1.5rem 1rem;
+    }
+    
+    .container-login {
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 100%;
+    }
+    
+    .secao-info {
+        flex-basis: 100%;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+        order: -1;
+    }
+    
+    .container-formulario {
+        flex-basis: 100%;
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .logo-imagem {
+        width: 240px;
+        margin: 0 auto 1rem auto;
+        display: none;
+    }
+    
+    .ilustracao {
+        width: 300px;
+        display: none;
+    }
+    
+    .formulario-login {
+        padding: 1.75rem;
+        border-radius: 12px;
+    }
+    
+    .formulario-login h2 {
+        font-size: 1.75rem;
+    }
+    
+    .subtitulo-form {
+        font-size: 0.95rem;
+    }
+    
+    .slogan {
+        font-size: 1rem;
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .grupo-input {
+        margin-bottom: 1.2rem;
+    }
+    
+    .rotulo-campo {
+        font-size: 0.95rem;
+    }
+    
+    .campo-input {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.95rem;
+    }
+    
+    .botao-acessar {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    /* Tabela responsiva */
+    .tabela-matriculas {
+        font-size: 0.9rem;
+    }
+    
+    .tabela-matriculas th,
+    .tabela-matriculas td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .tabela-matriculas .btn-sm,
+    .tabela-matriculas .btn-text-danger {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Mobile pequeno (até 480px) */
+@media (max-width: 480px) {
+    .conteudo-principal {
+        padding: 1rem 0.75rem;
+    }
+    
+    .container-login {
+        gap: 1.5rem;
+    }
+    
+    .logo-movel {
+        max-width: 200px;
+    }
+    
+    .formulario-login {
+        padding: 1.5rem;
+        border-radius: 10px;
+    }
+    
+    .formulario-login h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .subtitulo-form {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .slogan {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    
+    .rotulo-campo {
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .campo-input {
+        padding: 0.65rem 0.6rem;
+        font-size: 0.9rem;
+        border-radius: 6px;
+    }
+    
+    .botao-acessar {
+        padding: 0.65rem 1.2rem;
+        font-size: 0.95rem;
+        width: 100%;
+    }
+    
+    .grupo-input {
+        margin-bottom: 1rem;
+    }
+    
+    /* Tabela muito compacta */
+    .tabela-matriculas {
+        font-size: 0.8rem;
+    }
+    
+    .tabela-matriculas th,
+    .tabela-matriculas td {
+        padding: 0.5rem 0.3rem;
+    }
+    
+    .tabela-matriculas .btn-sm,
+    .tabela-matriculas .btn-text-danger {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .tabela-matriculas .btn-text-danger i {
+        font-size: 0.95rem;
+    }
+}
